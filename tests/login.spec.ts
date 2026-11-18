@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
 
 test('user can log in with valid credentials', async ({ page }) => {
   // Navigate to the login page
-  await page.goto('https://www.saucedemo.com/');
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
 
-  await page.getByPlaceholder('username').fill('standard_user');
-  await page.getByPlaceholder('password').fill('secret_sauce');
-  await page.getByRole('button', { name: 'Login' }).click();
+  await loginPage.login('standard_user', 'secret_sauce');
 
   await expect(page).toHaveURL(/inventory/);
   await expect(page.getByText('Products')).toBeVisible();
@@ -14,12 +14,10 @@ test('user can log in with valid credentials', async ({ page }) => {
 
 test('locked out user sees and error', async ({ page }) => {
   // Navigate to the login page
-  await page.goto('https://www.saucedemo.com/');
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
+  await loginPage.login('locked_out_user', 'secret_sauce');
 
-  await page.getByPlaceholder('username').fill('locked_out_user');
-  await page.getByPlaceholder('password').fill('secret_sauce');
-  await page.getByRole('button', { name: 'Login' }).click();
-
-  await expect(page.getByTestId('error')).toBeVisible();
+  await expect(loginPage.errorMessage).toContainText('locked out');
   await expect(page).not.toHaveURL(/inventory/);
 });
