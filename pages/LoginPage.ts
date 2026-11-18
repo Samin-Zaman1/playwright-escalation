@@ -1,0 +1,17 @@
+import { Page, Locator } from '@playwright/test';
+
+export class LoginPage {
+    readonly page: Page;
+    readonly usernameInput: Locator;
+    readonly passwordInput: Locator;
+    readonly loginButton: Locator;
+    readonly errorMessage: Locator;
+
+    constructor(page: Page) {
+        this.page = page;
+        this.usernameInput = page.getByPlaceholder('username');
+        this.passwordInput = page.getByPlaceholder('password');
+        this.loginButton = page.getByRole('button', { name: 'Login' });
+        this.errorMessage = page.getByTestId('error');
+    }
+}
