@@ -10,9 +10,9 @@ test("should display API health check", async ({ request }) => {
 test("student can log in and receive a token", async ({ request }) => {
   const response = await request.post("/api/auth/login", {
     data: {
-      email: "alice.johnson@example.com",
-      password: "Student@123",
-    },
+      email: process.env.STUDENT_EMAIL,
+      password: process.env.STUDENT_PASSWORD,
+    }
   });
   expect(response.status()).toBe(201);
   const body = await response.json();
@@ -23,8 +23,8 @@ test("student can log in and receive a token", async ({ request }) => {
 test("Student should not be able to login with wrong password", async ({ request }) => {
   const response = await request.post("/api/auth/login", {
     data: {
-      email: "alice.johnson@example.com",
-      password: "WrongPassword@123",
+      email: process.env.STUDENT_EMAIL,
+      password: process.env.STUDENT_PASSWORD + "wrong",
     },
   });
   const body = await response.json();
@@ -37,8 +37,8 @@ test("Student should not be able to login with wrong password", async ({ request
 test("student can view upcoming schedule", async ({ request }) => {
   const loginResponse = await request.post("/api/auth/login", {
     data: {
-      email: "alice.johnson@example.com",
-      password: "Student@123",
+      email: process.env.STUDENT_EMAIL,
+      password: process.env.STUDENT_PASSWORD,
     },
   });
   const loginBody = await loginResponse.json();
