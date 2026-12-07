@@ -21,16 +21,15 @@ test("student can log in and receive a token", async ({ request }) => {
   expect(body.role).toBe("STUDENT");
 });
 test("Student should not be able to login with wrong password", async ({ request }) => {
-    // BUG: wrong password returns 201 { ok: false } instead of 401
-    test.fail();
   const response = await request.post("http://localhost:4000/api/auth/login", {
     data: {
       email: "alice.johnson@example.com",
       password: "WrongPassword@123",
     },
   });
-  expect(response.status()).toBe(401);
   const body = await response.json();
-  expect(body.ok).toBe(false);
+  expect(body.message).toBe("Invalid credentials");
   expect(body).not.toHaveProperty("token");
+  expect(response.status()).toBe(401);
+
 });
