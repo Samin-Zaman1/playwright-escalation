@@ -1,14 +1,14 @@
 import { test, expect } from "@playwright/test";
 
 test("should display API health check", async ({ request }) => {
-  const response = await request.get(" http://localhost:4000/api/health");
+  const response = await request.get("/api/health");
   expect(response.status()).toBe(200);
   const body = await response.json();
   expect(body.status).toBe("ok");
 });
 
 test("student can log in and receive a token", async ({ request }) => {
-  const response = await request.post("http://localhost:4000/api/auth/login", {
+  const response = await request.post("/api/auth/login", {
     data: {
       email: "alice.johnson@example.com",
       password: "Student@123",
@@ -21,7 +21,7 @@ test("student can log in and receive a token", async ({ request }) => {
   expect(body.role).toBe("STUDENT");
 });
 test("Student should not be able to login with wrong password", async ({ request }) => {
-  const response = await request.post("http://localhost:4000/api/auth/login", {
+  const response = await request.post("/api/auth/login", {
     data: {
       email: "alice.johnson@example.com",
       password: "WrongPassword@123",
@@ -35,7 +35,7 @@ test("Student should not be able to login with wrong password", async ({ request
 });
 
 test("student can view upcoming schedule", async ({ request }) => {
-  const loginResponse = await request.post("http://localhost:4000/api/auth/login", {
+  const loginResponse = await request.post("/api/auth/login", {
     data: {
       email: "alice.johnson@example.com",
       password: "Student@123",
@@ -45,7 +45,7 @@ test("student can view upcoming schedule", async ({ request }) => {
   expect(loginResponse.status()).toBe(201);
   const token = loginBody.token;
   expect(token).toBeDefined();
-  const scheduleResponse = await request.get("http://localhost:4000/api/student/schedule/upcoming", {
+  const scheduleResponse = await request.get("/api/student/schedule/upcoming", {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -56,7 +56,7 @@ test("student can view upcoming schedule", async ({ request }) => {
   expect(scheduleBody.length).toBeLessThanOrEqual(10);
 });
 test("student should not be able to view upcoming schedule with invalid token", async ({ request }) => {
-  const scheduleResponse = await request.get("http://localhost:4000/api/student/schedule/upcoming", {
+  const scheduleResponse = await request.get("/api/student/schedule/upcoming", {
     headers: {
       Authorization: `Bearer invalid-token`,
     },
