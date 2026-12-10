@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { env } from "../../utils/env";
 
 test("should display API health check", async ({ request }) => {
   const response = await request.get("/api/health");
@@ -10,8 +11,8 @@ test("should display API health check", async ({ request }) => {
 test("student can log in and receive a token", async ({ request }) => {
   const response = await request.post("/api/auth/login", {
     data: {
-      email: process.env.STUDENT_EMAIL,
-      password: process.env.STUDENT_PASSWORD,
+      email: env.studentEmail,
+      password: env.studentPassword,
     }
   });
   expect(response.status()).toBe(201);
@@ -23,8 +24,8 @@ test("student can log in and receive a token", async ({ request }) => {
 test("Student should not be able to login with wrong password", async ({ request }) => {
   const response = await request.post("/api/auth/login", {
     data: {
-      email: process.env.STUDENT_EMAIL,
-      password: process.env.STUDENT_PASSWORD + "wrong",
+      email: env.studentEmail,
+      password: env.studentPassword + "wrong",
     },
   });
   const body = await response.json();
@@ -37,8 +38,8 @@ test("Student should not be able to login with wrong password", async ({ request
 test("student can view upcoming schedule", async ({ request }) => {
   const loginResponse = await request.post("/api/auth/login", {
     data: {
-      email: process.env.STUDENT_EMAIL,
-      password: process.env.STUDENT_PASSWORD,
+      email: env.studentEmail,
+      password: env.studentPassword,
     },
   });
   const loginBody = await loginResponse.json();

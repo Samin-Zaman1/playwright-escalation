@@ -1,7 +1,8 @@
 import { test, expect } from '../fixtures/fixtures';
+import { env } from '../utils/env';
 
 test('user can log in with valid credentials', async ({ page, inventoryPage, loginPage }) => {
-  await loginPage.login(process.env.SAUCE_USERNAME, process.env.SAUCE_PASSWORD);
+  await loginPage.login(env.sauceUsername, env.saucePassword);
   await expect(page).toHaveURL(/inventory/);
   await expect(inventoryPage.title).toHaveText('Products');
 });
